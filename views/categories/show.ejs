@@ -1,0 +1,38 @@
+<h1><%= category.name %></h1>
+
+<div class="header-actions">
+    <div class="actions">
+        <a href="/categories/<%= category.id %>/edit" class="btn btn-warning">Edit Category</a>
+        <a href="/items/new?category=<%= category.id %>" class="btn btn-success">Add Item</a>
+        <form action="/categories/<%= category.id %>?_method=DELETE" method="POST" style="display:inline;">
+            <input type="hidden" name="admin_password" value="<%= adminPassword %>">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this category and all its items?')">Delete Category</button>
+        </form>
+    </div>
+</div>
+
+<p><%= category.description || 'No description' %></p>
+
+<h2>Items in this category</h2>
+<% if (items.length === 0) { %>
+    <p>No items in this category yet. <a href="/items/new?category=<%= category.id %>">Add one</a></p>
+<% } else { %>
+    <div class="cards">
+        <% items.forEach(item => { %>
+            <div class="card">
+                <h3><a href="/items/<%= item.id %>"><%= item.name %></a></h3>
+                <p><%= item.description || 'No description' %></p>
+                <div class="price">$<%= item.price %></div>
+                <div class="stock">Stock: <%= item.quantity %></div>
+                <div class="actions">
+                    <a href="/items/<%= item.id %>" class="btn btn-primary btn-sm">View</a>
+                    <a href="/items/<%= item.id %>/edit" class="btn btn-warning btn-sm">Edit</a>
+                    <form action="/items/<%= item.id %>?_method=DELETE" method="POST" style="display:inline;">
+                        <input type="hidden" name="admin_password" value="<%= adminPassword %>">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this item?')">Delete</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>

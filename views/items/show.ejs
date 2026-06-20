@@ -1,0 +1,23 @@
+<h1><%= item.name %></h1>
+
+<div class="header-actions">
+    <div class="actions">
+        <a href="/items/<%= item.id %>/edit" class="btn btn-warning">Edit Item</a>
+        <form action="/items/<%= item.id %>?_method=DELETE" method="POST" style="display:inline;">
+            <input type="hidden" name="admin_password" value="<%= adminPassword %>">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this item?')">Delete Item</button>
+        </form>
+    </div>
+</div>
+
+<div class="item-details">
+    <p><strong>Description:</strong> <%= item.description || 'No description' %></p>
+    <p><strong>Category:</strong> <%= item.category_name || 'Uncategorized' %></p>
+    <p><strong>Price:</strong> $<%= item.price %></p>
+    <p><strong>Stock Quantity:</strong> <%= item.quantity %></p>
+</div>
+
+<div class="actions">
+    <a href="/items" class="btn btn-secondary">Back to All Items</a>
+    <a href="/categories/<%= item.category_id %>" class="btn btn-primary">View Category</a>
+</div>
